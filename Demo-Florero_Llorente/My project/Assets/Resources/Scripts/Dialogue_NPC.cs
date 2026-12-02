@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using TMPro;
 
-// Mantiene los nombres de campos originales para no perder referencias del Inspector.
+// Handles player interaction, quest-specific dialogue and optional typewriter audio.
 public class Dialogue_NPC : MonoBehaviour
 {
     [Header("Interfaz")]
@@ -30,6 +30,15 @@ public class Dialogue_NPC : MonoBehaviour
     [Tooltip("Opcional: diálogos diferentes para cada misión y cada objetivo. Si no hay coincidencia, usa Dialogue Lines.")]
     [SerializeField] private QuestDialogue[] questDialogues;
 
+    [Header("NPC Voice")]
+    [Tooltip("Short vocal sound played as dialogue letters appear.")]
+    [SerializeField] private AudioClip voiceBlip;
+    [SerializeField, Range(0f, 1f)] private float voiceVolume = 0.35f;
+    [SerializeField, Min(1)] private int lettersPerBlip = 2;
+    private AudioSource blipSource;
+    // Voice variation has its own random generator so it does not affect gameplay randomness.
+    private readonly System.Random voiceRandom = new System.Random();
+
     private StoryQuestManager manager;
     private bool isPlayerInRange;
     private bool didDialogueStart;
@@ -48,8 +57,7 @@ public class Dialogue_NPC : MonoBehaviour
         manager = StoryQuestManager.Instance;
         if (manager != null) manager.OnProgressChanged += UpdateAvailability;
         if (DialogueMark != null) DialogueMark.SetActive(false);
-        // El panel es una referencia compartida: únicamente el diálogo que se abre lo activa.
-        // NO desactivar un panel compartido aquí: otros NPC podrían estar hablando.
+        // NPCs share this panel. Opening or closing it here could interrupt another conversation.
         UpdateAvailability();
     }
 
@@ -85,6 +93,7 @@ public class Dialogue_NPC : MonoBehaviour
         {
             StopCoroutine(typingRoutine);
             typingRoutine = null;
+            StopBlip();
             dialogueText.text = activeLines[lineIndex];
         }
         else
@@ -125,6 +134,7 @@ public class Dialogue_NPC : MonoBehaviour
 
     private void NextDialogueLine()
     {
+        StopBlip();
         lineIndex++;
         if (lineIndex < activeLines.Length)
             typingRoutine = StartCoroutine(ShowLine());
@@ -140,7 +150,7 @@ public class Dialogue_NPC : MonoBehaviour
         typingRoutine = null;
         if (Dialoguepanel != null) Dialoguepanel.SetActive(false);
         Time.timeScale = previousTimeScale;
-        // Solo se contabiliza después de leer TODAS las líneas y cerrar el diálogo.
+        // Submit the interaction only after the final line has been dismissed.
         if (advanceQuestWhenDialogueEnds && questTarget != null)
             questTarget.ExecuteInteraction();
         UpdateAvailability();
@@ -149,12 +159,43 @@ public class Dialogue_NPC : MonoBehaviour
     private IEnumerator ShowLine()
     {
         dialogueText.text = string.Empty;
+        int letters = 0;
+        bool insideTag = false;
         foreach (char ch in activeLines[lineIndex])
         {
             dialogueText.text += ch;
+            // Keep rich-text tags, punctuation and spaces silent.
+            if (dialogueText.richText && ch == '<') insideTag = true;
+            if (!insideTag && char.IsLetterOrDigit(ch))
+            {
+                if (letters % Mathf.Max(1, lettersPerBlip) == 0) PlayBlip();
+                letters++;
+            }
+            if (ch == '>') insideTag = false;
             yield return new WaitForSecondsRealtime(typingTime);
         }
         typingRoutine = null;
+    }
+
+    private void PlayBlip()
+    {
+        if (voiceBlip == null || voiceVolume <= 0f) return;
+        // A dedicated source keeps the NPC's footsteps and ambient sounds independent.
+        if (blipSource == null)
+        {
+            blipSource = gameObject.AddComponent<AudioSource>();
+            blipSource.playOnAwake = false;
+            blipSource.spatialBlend = 0f;
+            blipSource.clip = voiceBlip;
+        }
+        blipSource.volume = voiceVolume;
+        blipSource.pitch = 0.92f + (float)voiceRandom.NextDouble() * 0.16f;
+        blipSource.Play();
+    }
+
+    private void StopBlip()
+    {
+        if (blipSource != null) blipSource.Stop();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -173,6 +214,7 @@ public class Dialogue_NPC : MonoBehaviour
 
     private void OnDisable()
     {
+        StopBlip();
         if (didDialogueStart)
         {
             if (Dialoguepanel != null) Dialoguepanel.SetActive(false);

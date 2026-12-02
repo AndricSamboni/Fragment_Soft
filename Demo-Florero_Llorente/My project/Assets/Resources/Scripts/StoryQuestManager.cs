@@ -35,6 +35,11 @@ public class StoryQuestManager : MonoBehaviour
     [Header("Referencias")]
     [SerializeField] private HUDController hud;
     [SerializeField] private HistoricalJournal journal;
+    [Header("Cinemática final")]
+    [SerializeField] private FloreroCutsceneController cutsceneController;
+    [SerializeField] private string finalMainQuestId = "M05";
+    private bool endingPending;
+
     [Header("Misiones")]
     [SerializeField] private List<Quest> quests = new List<Quest>();
     [Header("Inicio")]
@@ -138,7 +143,7 @@ public class StoryQuestManager : MonoBehaviour
         return true;
     }
 
-    // Se llama desde el NPC/objeto que está marcado en cada objetivo.
+    
     // A target interaction can start a side quest and advance its opening step on the same call.
     public bool Interact(string targetId)
     {
@@ -217,9 +222,26 @@ public class StoryQuestManager : MonoBehaviour
         // Desbloquea solo la siguiente principal dependiente de esta.
         Quest next = quests.Find(x => x.mainQuest && x.unlockAfterQuestId == q.id && !completed.Contains(x.id));
         if (next != null) StartQuest(next.id);
+         if (q.mainQuest && q.id == finalMainQuestId)
+            endingPending = true;
         Refresh();
     }
 
+private void LateUpdate()
+    {
+        // Wait for the HUD to dismiss the final fact, regardless of how the player closes it.
+        if (!endingPending || (hud != null && hud.IsFactOpen)) return;
+
+        // Consume the request before playback so subsequent frames cannot restart the ending.
+        endingPending = false;
+        if (cutsceneController == null)
+        {
+            Debug.LogWarning("Assign the ending cutscene controller in StoryQuestManager.", this);
+            return;
+        }
+        cutsceneController.PlayEnding();
+    }
+    
     // Publish progress after updating objective text so subscribed indicators and inventory
     // views can refresh.
     public void Refresh()
