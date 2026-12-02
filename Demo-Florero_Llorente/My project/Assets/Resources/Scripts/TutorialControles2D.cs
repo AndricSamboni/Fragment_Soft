@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+
 /// <summary>
 /// Tutorial secuencial de WASD, I, J, E. Se presenta sobre el jugador
 /// utilizando el Canvas existente. No pausa Time.timeScale.
@@ -52,6 +53,10 @@ public class TutorialControles2D : MonoBehaviour
         "Para hablar con personajes y realizar entregas, presiona <b>E</b>."
     };
 
+[SerializeField] private GameObject panelMenuPausa;
+// Suspend tutorial input and hide its prompt while the pause menu is visible.
+private bool MenuPausaAbierto =>
+    panelMenuPausa != null && panelMenuPausa.activeInHierarchy;
     private int pasoActual;
     private RectTransform panel;
     private TMP_Text titulo;
@@ -87,7 +92,7 @@ public class TutorialControles2D : MonoBehaviour
 
     private void Update()
     {
-        if (!IsRunning) return;
+        if (!IsRunning || MenuPausaAbierto) return;
         if (Input.GetKeyDown(Teclas[pasoActual]))
         {
             pasoActual++;
@@ -109,6 +114,11 @@ public class TutorialControles2D : MonoBehaviour
     private void LateUpdate()
     {
         if (!IsRunning || panel == null || jugador == null) return;
+        if (MenuPausaAbierto)
+{
+    panel.gameObject.SetActive(false);
+    return;
+}
         RectTransform contenedor = panel.parent as RectTransform;
         if (contenedor == null) return;
         Vector3 pantalla = camaraJuego.WorldToScreenPoint(jugador.position + desplazamientoMundo);

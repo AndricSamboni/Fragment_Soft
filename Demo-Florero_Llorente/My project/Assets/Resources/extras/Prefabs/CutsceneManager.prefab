@@ -1,0 +1,253 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7574130753232392159
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 370958981031134506}
+  - component: {fileID: 6824161062163800042}
+  - component: {fileID: 3068388286212143566}
+  - component: {fileID: 6070536071308400902}
+  m_Layer: 0
+  m_Name: CutsceneManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &370958981031134506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7574130753232392159}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.000015258789, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &6824161062163800042
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7574130753232392159}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &3068388286212143566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7574130753232392159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c24c1bc2d9159db4ba8d9e1eadbba9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloreroCutsceneController
+  blackScreen: {fileID: 0}
+  blackScreenCanvasGroup: {fileID: 0}
+  dialoguePanel: {fileID: 0}
+  artworkImage: {fileID: 0}
+  artworkCanvasGroup: {fileID: 0}
+  dialogueTextUI: {fileID: 0}
+  continueArrow: {fileID: 0}
+  voiceAudioSource: {fileID: 6824161062163800042}
+  typingSpeed: 0.03
+  advanceKey: 32
+  autoStartIntroOnPlay: 0
+  blackScreenFadeDuration: 0.5
+  initialBlackHold: 0.4
+  fadeInDuration: 0.6
+  fadeOutDuration: 0.45
+  finalBlackHold: 0.5
+  testPlayIntro: 0
+  testPlayEnding: 0
+  sequences:
+  - sequenceName: Introduccion
+    keepBlackScreenOnEnd: 0
+    slides:
+    - shotLabel: "TOMA 01 \xB7 INTRO_01"
+      slideImage: {fileID: -7980756296125957428, guid: 6115e97927b703a4ea03721f00279a45, type: 3}
+      dialogueText: "\xABNos encontramos en Santa Fe, en el a\xF1o 1810. La ciudad atraviesa un momento de inconformidad y tensi\xF3n pol\xEDtica. Sus habitantes comienzan a cuestionar el dominio espa\xF1ol y las decisiones que afectan el futuro del territorio\xBB"
+      voiceClip: {fileID: 8300000, guid: 41c37005c9b3ff144945d1b1fa85940e, type: 3}
+    - shotLabel: "TOMA 02 \xB7 INTRO_02"
+      slideImage: {fileID: 1459374244429726676, guid: 462e7e19be8ac79478d47146ba7d1524, type: 3}
+      dialogueText: "\xABEn la plaza central, los comerciantes y habitantes contin\xFAan con sus actividades cotidianas. Sin embargo, detr\xE1s de esta aparente tranquilidad, crece el descontento de una poblaci\xF3n que desea ser escuchada y participar en las decisiones de su gobierno\xBB."
+      voiceClip: {fileID: 8300000, guid: 5a90adc7902beaa4fb1a15357f94e571, type: 3}
+    - shotLabel: "TOMA 03 \xB7 INTRO_03"
+      slideImage: {fileID: 4039431557903280715, guid: 8792e9bb6a170614d9c8585ac8d661a1, type: 3}
+      dialogueText: "\xABNuestro protagonista recorre las calles de Santa Fe y se acerca a sus habitantes para conocer lo que est\xE1 sucediendo. A trav\xE9s de sus conversaciones descubrir\xE1 las preocupaciones de la comunidad y las circunstancias que rodean este momento hist\xF3rico\xBB."
+      voiceClip: {fileID: 8300000, guid: 61bdb632d868a4f469d6da64b30d9cca, type: 3}
+    - shotLabel: "TOMA 04 \xB7 INTRO_04"
+      slideImage: {fileID: 4701111931132603558, guid: 1906898819d758f4185b355356fc9ca3, type: 3}
+      dialogueText: "\xABCada encuentro nos acerca a los acontecimientos del veinte de julio de mil ochocientos diez. Es momento de explorar, escuchar a los habitantes y descubrir c\xF3mo un hecho cotidiano puede convertirse en el inicio de una transformaci\xF3n hist\xF3rica\xBB."
+      voiceClip: {fileID: 8300000, guid: 59d2bf5f2ed98cb499aefcebd7da6cf6, type: 3}
+    onSequenceCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+  - sequenceName: Desenlace
+    keepBlackScreenOnEnd: 0
+    slides:
+    - shotLabel: "TOMA 05 \xB7 FINAL_01"
+      slideImage: {fileID: 8480886638045298971, guid: 9815a43a8cb97664da91850bd4a89a3f, type: 3}
+      dialogueText: "\xABLos acontecimientos del veinte de julio marcaron un momento decisivo en la historia de Santa Fe. El acta de aquel d\xEDa dej\xF3 constancia de las decisiones y acuerdos que surgieron en medio de las tensiones pol\xEDticas y abrieron un nuevo camino para el territorio\xBB."
+      voiceClip: {fileID: 8300000, guid: 1265325ef0d292c4893e6376667fac5d, type: 3}
+    - shotLabel: "TOMA 06 \xB7 FINAL_02"
+      slideImage: {fileID: -4769010044842917133, guid: 58f67cfa0aaf80043b9968ac2d6e6dce, type: 3}
+      dialogueText: "\xABLa plaza se convirti\xF3 en escenario de encuentro y participaci\xF3n. Los habitantes fueron testigos de una jornada que transform\xF3 el rumbo de la ciudad y demostr\xF3 la importancia de la organizaci\xF3n y la expresi\xF3n de la comunidad\xBB."
+      voiceClip: {fileID: 8300000, guid: b2b37d49ca5c09b438b5e5f71b6164a7, type: 3}
+    - shotLabel: "TOMA 07 \xB7 FINAL_03"
+      slideImage: {fileID: 5981158891755534141, guid: f8a5a22ce5f6be64bad39232aeeb6915, type: 3}
+      dialogueText: "\xABLa historia no se construye \xFAnicamente con las decisiones de unos pocos. Tambi\xE9n nace de las voces, las acciones y la participaci\xF3n de las personas que hacen parte de una comunidad. La inconformidad de los habitantes fue fundamental en este proceso de transformaci\xF3n\xBB."
+      voiceClip: {fileID: 8300000, guid: c511a54a8c7021d438741ee6eea77530, type: 3}
+    - shotLabel: "TOMA 08 \xB7 FINAL_04"
+      slideImage: {fileID: -564496732810488896, guid: e08d8dbd249673541988d32546ef370d, type: 3}
+      dialogueText: "\xABEl veinte de julio de mil ochocientos diez fue el comienzo de un proceso hist\xF3rico, no el final de la lucha por la independencia. Hoy, esta historia nos recuerda que la participaci\xF3n ciudadana, el di\xE1logo y la memoria colectiva son fundamentales para construir nuestro futuro\xBB."
+      voiceClip: {fileID: 8300000, guid: dee54e9aaed2ac34ca0ad9daa7066114, type: 3}
+    onSequenceCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+--- !u!114 &6070536071308400902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7574130753232392159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 921a0cfb706189943b4f128468b50cfe, type: 2}
+    - {fileID: 11400000, guid: 7c773f115d48575488a932f80d57e677, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3068388286212143566}
+          m_TargetAssemblyTypeName: FloreroCutsceneController, Assembly-CSharp
+          m_MethodName: IniciarBloque
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 1
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3068388286212143566}
+          m_TargetAssemblyTypeName: FloreroCutsceneController, Assembly-CSharp
+          m_MethodName: IniciarBloque
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
