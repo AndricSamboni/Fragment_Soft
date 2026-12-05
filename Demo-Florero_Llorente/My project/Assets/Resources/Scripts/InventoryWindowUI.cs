@@ -5,8 +5,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Ventana de inventario con tarjetas para objetos del StoryQuestManager.
-/// Crea su UI bajo el Canvas indicado, sin modificar el HUDSystem.prefab.
+/// Inventory window with a card for each StoryQuestManager item.
+/// Builds its UI under the assigned Canvas without editing HUDSystem.prefab.
 /// </summary>
 public class InventoryWindowUI : MonoBehaviour
 {
@@ -15,7 +15,7 @@ public class InventoryWindowUI : MonoBehaviour
         public string itemName;
         public Sprite icon;
     }
-    [Header("Referencias")]
+    [Header("References")]
     [SerializeField] private Canvas parentCanvas;
     [SerializeField] private StoryQuestManager questManager;
     [SerializeField] private List<ItemIcon> itemIcons = new List<ItemIcon>();
@@ -35,7 +35,7 @@ public class InventoryWindowUI : MonoBehaviour
         if (parentCanvas == null) parentCanvas = FindObjectOfType<Canvas>();
         if (parentCanvas == null)
         {
-            Debug.LogError("InventoryWindowUI: falta asignar un Canvas.");
+            Debug.LogError("InventoryWindowUI: assign a Canvas.");
             enabled = false;
             return;
         }
@@ -51,7 +51,7 @@ public class InventoryWindowUI : MonoBehaviour
     // The tutorial takes priority over the inventory shortcut while teaching the controls.
     private void Update()
     {
-        if (TutorialControles2D.BloqueaInteracciones) return;
+        if (ControlsTutorial2D.BlocksInteractions) return;
         if (Input.GetKeyDown(toggleKey)) Toggle();
     }
     public void Toggle()
@@ -85,7 +85,7 @@ public class InventoryWindowUI : MonoBehaviour
     }
     private void CreateWindow()
     {
-        Image background = MakeImage(parentCanvas.transform, "InventarioVentana", new Color(0.07f, 0.08f, 0.11f, 0.95f));
+        Image background = MakeImage(parentCanvas.transform, "InventoryWindow", new Color(0.07f, 0.08f, 0.11f, 0.95f));
         window = background.gameObject;
         RectTransform rt = (RectTransform)window.transform;
         rt.anchorMin = new Vector2(0.5f, 0.5f);
@@ -95,14 +95,14 @@ public class InventoryWindowUI : MonoBehaviour
         rt.anchoredPosition = Vector2.zero;
         rt.SetAsLastSibling();
 
-        TMP_Text title = MakeText(window.transform, "Titulo", "INVENTARIO  (I para cerrar)", 26);
+        TMP_Text title = MakeText(window.transform, "Title", "INVENTORY  (I to close)", 26);
         RectTransform titleRT = (RectTransform)title.transform;
         titleRT.anchorMin = new Vector2(0, 1); titleRT.anchorMax = new Vector2(1, 1);
         titleRT.pivot = new Vector2(0.5f, 1); titleRT.anchoredPosition = new Vector2(0, -20);
         titleRT.sizeDelta = new Vector2(-40, 45);
         title.alignment = TextAlignmentOptions.Center;
 
-        Image area = MakeImage(window.transform, "AreaObjetos", new Color(0.12f, 0.14f, 0.18f, 0.88f));
+        Image area = MakeImage(window.transform, "ItemArea", new Color(0.12f, 0.14f, 0.18f, 0.88f));
         gridRoot = (RectTransform)area.transform;
         gridRoot.anchorMin = new Vector2(0, 0); gridRoot.anchorMax = new Vector2(1, 1);
         gridRoot.offsetMin = new Vector2(24, 28);
@@ -114,7 +114,7 @@ public class InventoryWindowUI : MonoBehaviour
         layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         layout.constraintCount = 3;
 
-        emptyLabel = MakeText(window.transform, "Vacio", "No tienes objetos en este momento.", 20);
+        emptyLabel = MakeText(window.transform, "Empty", "You have no items right now.", 20);
         RectTransform emptyRT = (RectTransform)emptyLabel.transform;
         emptyRT.anchorMin = new Vector2(0, 0.5f); emptyRT.anchorMax = new Vector2(1, 0.5f);
         emptyRT.sizeDelta = new Vector2(-50, 60);
@@ -132,12 +132,12 @@ public class InventoryWindowUI : MonoBehaviour
         emptyLabel.gameObject.SetActive(items.Count == 0);
         foreach (string item in items)
         {
-            Image slot = MakeImage(gridRoot, "Objeto_" + item, new Color(0.21f, 0.23f, 0.29f, 1));
+            Image slot = MakeImage(gridRoot, "Item_" + item, new Color(0.21f, 0.23f, 0.29f, 1));
             Image iconImage = null;
             Sprite iconSprite = FindIcon(item);
             if (iconSprite != null)
             {
-                iconImage = MakeImage(slot.transform, "Icono", Color.white);
+                iconImage = MakeImage(slot.transform, "Icon", Color.white);
                 iconImage.sprite = iconSprite;
                 iconImage.preserveAspect = true;
                 RectTransform ir = (RectTransform)iconImage.transform;
@@ -145,7 +145,7 @@ public class InventoryWindowUI : MonoBehaviour
                 ir.pivot = new Vector2(0.5f, 1); ir.anchoredPosition = new Vector2(0, -5);
                 ir.sizeDelta = new Vector2(42, 42);
             }
-            TMP_Text label = MakeText(slot.transform, "Nombre", item, 15);
+            TMP_Text label = MakeText(slot.transform, "Name", StoryQuestManager.GetItemLabel(item), 15);
             RectTransform lr = (RectTransform)label.transform;
             lr.anchorMin = new Vector2(0, 0); lr.anchorMax = new Vector2(1, 1);
             lr.offsetMin = new Vector2(5, 3);

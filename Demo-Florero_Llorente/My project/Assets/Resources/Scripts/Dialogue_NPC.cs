@@ -6,28 +6,31 @@ using TMPro;
 // Handles player interaction, quest-specific dialogue and optional typewriter audio.
 public class Dialogue_NPC : MonoBehaviour
 {
-    [Header("Interfaz")]
+    // Lets PauseMenuManager check whether a conversation is in progress.
+    public static bool IsDialogueActive { get; private set; }
+
+    [Header("Interface")]
     [SerializeField] private GameObject DialogueMark;
     [SerializeField] private GameObject Dialoguepanel;
     [SerializeField] private TMP_Text dialogueText;
     [SerializeField, TextArea(4, 6)] private string[] dialogueLines;
     [SerializeField, Min(0f)] private float typingTime = 0.05f;
 
-    [Header("Misiones")]
+    [Header("Quests")]
     [SerializeField] private QuestTarget questTarget;
     [SerializeField] private bool advanceQuestWhenDialogueEnds = true;
-    [Tooltip("Si está activado, no se puede hablar con el NPC cuando no tiene un objetivo disponible.")]
+    [Tooltip("When enabled, the player can talk to this NPC only while it has an available objective.")]
     [SerializeField] private bool onlyTalkDuringQuest = true;
 
     [Serializable]
     public class QuestDialogue
     {
         public string questId;
-        [Tooltip("Indice del objetivo en Steps del StoryQuestManager (comienza en 0).")]
+        [Tooltip("Zero-based index of the objective in the StoryQuestManager Steps list.")]
         public int stepIndex;
         [TextArea(3, 6)] public string[] lines;
     }
-    [Tooltip("Opcional: diálogos diferentes para cada misión y cada objetivo. Si no hay coincidencia, usa Dialogue Lines.")]
+    [Tooltip("Optional dialogue for each quest and objective. Uses Dialogue Lines when no entry matches.")]
     [SerializeField] private QuestDialogue[] questDialogues;
 
     [Header("NPC Voice")]
@@ -80,7 +83,8 @@ public class Dialogue_NPC : MonoBehaviour
     // conversation.
     private void Update()
     {
-        if (TutorialControles2D.BloqueaInteracciones) return;
+        if (PauseMenuManager.IsPaused) return;
+        if (ControlsTutorial2D.BlocksInteractions) return;
         if (!isPlayerInRange || !Input.GetKeyDown(KeyCode.E)) return;
         if (!didDialogueStart)
         {
@@ -124,8 +128,9 @@ public class Dialogue_NPC : MonoBehaviour
     {
         if (Dialoguepanel == null || dialogueText == null) return;
         didDialogueStart = true;
+        IsDialogueActive = true;
         lineIndex = 0;
-        previousTimeScale = Time.timeScale;
+        previousTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
         Time.timeScale = 0f;
         Dialoguepanel.SetActive(true);
         if (DialogueMark != null) DialogueMark.SetActive(false);
@@ -146,10 +151,11 @@ public class Dialogue_NPC : MonoBehaviour
     private void FinishDialogue()
     {
         didDialogueStart = false;
+        IsDialogueActive = false;
         if (typingRoutine != null) StopCoroutine(typingRoutine);
         typingRoutine = null;
         if (Dialoguepanel != null) Dialoguepanel.SetActive(false);
-        Time.timeScale = previousTimeScale;
+        Time.timeScale = PauseMenuManager.IsPaused ? 0f : previousTimeScale;
         // Submit the interaction only after the final line has been dismissed.
         if (advanceQuestWhenDialogueEnds && questTarget != null)
             questTarget.ExecuteInteraction();
@@ -217,8 +223,9 @@ public class Dialogue_NPC : MonoBehaviour
         StopBlip();
         if (didDialogueStart)
         {
+            IsDialogueActive = false;
             if (Dialoguepanel != null) Dialoguepanel.SetActive(false);
-            Time.timeScale = previousTimeScale;
+            Time.timeScale = PauseMenuManager.IsPaused ? 0f : previousTimeScale;
         }
         didDialogueStart = false;
         if (typingRoutine != null) StopCoroutine(typingRoutine);

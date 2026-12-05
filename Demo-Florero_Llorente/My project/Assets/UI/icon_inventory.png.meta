@@ -1,15 +1,15 @@
 fileFormatVersion: 2
-guid: ab44012884baa9f47a82defbb8092d01
+guid: f2c4b5c0360c47a459633a0412d0a671
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6178787254555000392
-    second: icon_inventory_bottomless_0
+      213: -3549688526268361928
+    second: icon_inventory_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: icon_inventory_bottomless_0
+      name: icon_inventory_0
       rect:
         serializedVersion: 2
-        x: 88
-        y: 100
-        width: 324
-        height: 296
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8b1c9858ab9804aa0800000000000000
-      internalID: -6178787254555000392
+      spriteID: 8339e78a719fcbec0800000000000000
+      internalID: -3549688526268361928
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      icon_inventory_bottomless_0: -6178787254555000392
+      icon_inventory_0: -3549688526268361928
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,15 +1,15 @@
 using TMPro;
 using UnityEngine;
 
-/// <summary>Vincula un NPC/objeto con el objetivo actual. En NPC con Dialogue_NPC,
-/// el diálogo llama a ExecuteInteraction() al finalizar. En objetos sueltos se permite E.</summary>
+/// <summary>Links an NPC or object to the current objective. NPCs using Dialogue_NPC
+/// call ExecuteInteraction() after dialogue ends. Standalone objects can use E.</summary>
 public class QuestTarget : MonoBehaviour
 {
-    [Tooltip("ID idéntico al targetId del objetivo")]
+    [Tooltip("Must match the quest objective's targetId.")]
     public string targetId;
-    [Tooltip("TextMeshPro de mundo (NO TextMeshProUGUI del Canvas principal). Debe ser hijo del NPC.")]
+    [Tooltip("World-space TextMeshPro component on a child of the NPC. Use the world-space component rather than TextMeshProUGUI on the main Canvas.")]
     public TMP_Text indicator;
-    [Tooltip("Desactivado para NPC con Dialogue_NPC; activado solo para objetos sin diálogo.")]
+    [Tooltip("Disable for NPCs with Dialogue_NPC. Enable only for objects without dialogue.")]
     public bool handleInputAutomatically = false;
     public KeyCode interactKey = KeyCode.E;
     public bool hideAfterSuccessfulInteraction = false;
@@ -33,7 +33,7 @@ public class QuestTarget : MonoBehaviour
     // of on the initial keypress.
     private void Update()
     {
-        if (TutorialControles2D.BloqueaInteracciones) return;
+        if (ControlsTutorial2D.BlocksInteractions) return;
         if (handleInputAutomatically && nearby && Input.GetKeyDown(interactKey))
             ExecuteInteraction();
     }

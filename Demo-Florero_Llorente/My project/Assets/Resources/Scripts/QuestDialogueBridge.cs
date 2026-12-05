@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Si ya tienes un sistema de diálogos: conecta OnDialogueFinished al final del diálogo.
+// Connect OnDialogueFinished to the end of an existing conversation.
 // Assign the NPC's QuestTarget and connect the dialogue system's completion event to
 // OnDialogueFinished.
 public class QuestDialogueBridge : MonoBehaviour

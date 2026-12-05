@@ -17,40 +17,40 @@ public class MissionManager : MonoBehaviour
     }
 
     [SerializeField] private HUDController hud; // HUD used to show objectives and windows
-    [SerializeField] private string learningTitle = "Aprendizaje"; // Title of the learning window
-    [SerializeField] private string finishedText = "Recorrido completado"; // HUD text after the last mission
+    [SerializeField] private string learningTitle = "Lesson"; // Title of the learning window
+    [SerializeField] private string finishedText = "Journey complete"; // HUD text after the last mission
 
     [SerializeField]
     private Mission[] missions =
     {
         new Mission
         {
-            objective = "Misión 1: habla con el ciudadano del mercado",
-            learning = "Existía desigualdad política y social entre los grupos de la sociedad colonial."
+            objective = "Mission 1: Talk to the citizen at the market",
+            learning = "The groups that made up colonial society faced political and social inequality."
         },
         new Mission
         {
-            objective = "Misión 2: investiga el florero con el comerciante",
-            learning = "Los criollos buscaban una oportunidad para generar una protesta contra las autoridades españolas.",
-            factTitle = "¿Sabías que...?",
-            factBody = "Antonio Villavicencio fue una figura importante en el contexto del 20 de julio de 1810. Su recibimiento en Santa Fe fue el motivo que los criollos utilizaron para solicitar el famoso florero a José González Llorente."
+            objective = "Mission 2: Ask the merchant about the vase",
+            learning = "The American-born Creoles were looking for an opportunity to organize a protest against the Spanish authorities.",
+            factTitle = "Did you know...?",
+            factBody = "Antonio Villavicencio played an important role in the events of July 20, 1810. The Creoles used his reception in Santa Fe as the occasion to ask José González Llorente for the famous vase."
         },
         new Mission
         {
-            objective = "Misión 3: acércate a la plaza",
-            learning = "El conflicto alrededor del florero desencadenó una protesta popular el 20 de julio de 1810."
+            objective = "Mission 3: Approach the square",
+            learning = "The dispute over the vase sparked a popular protest on July 20, 1810."
         },
         new Mission
         {
-            objective = "Misión 4: habla con los habitantes de la plaza",
-            learning = "La protesta impulsó la organización de una Junta de Gobierno en Santa Fe."
+            objective = "Mission 4: Talk to the residents in the square",
+            learning = "The protest helped bring about a governing council in Santa Fe."
         },
         new Mission
         {
-            objective = "Misión 5: consulta qué decisiones se tomaron",
-            learning = "El 20 de julio de 1810 marcó un paso fundamental en el proceso de Independencia, aunque esta no se consiguió definitivamente ese día.",
-            factTitle = "¿Sabías que...?",
-            factBody = "¡La Independencia no se logró en un solo día! Después del 20 de julio de 1810, continuaron varios años de luchas hasta la Batalla de Boyacá, el 7 de agosto de 1819, que fue decisiva para la independencia de la Nueva Granada."
+            objective = "Mission 5: Find out what decisions were made",
+            learning = "July 20, 1810, marked a major step toward independence, although full independence was still to come.",
+            factTitle = "Did you know...?",
+            factBody = "Independence took more than a single day! After July 20, 1810, the struggle continued for years until the Battle of Boyacá on August 7, 1819, a decisive victory for the independence of New Granada."
         }
     };
 

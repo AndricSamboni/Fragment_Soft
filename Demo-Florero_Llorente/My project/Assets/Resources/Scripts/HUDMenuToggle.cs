@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Controla visibilidad del panel de inventario sin cambiar el script del ZIP.
+// Controls the visibility of the inventory panel independently of the original HUD script.
 // Place this component on an object that stays active when the inventory panel is hidden, so the
 // key can reopen it.
 public class HUDMenuToggle : MonoBehaviour
