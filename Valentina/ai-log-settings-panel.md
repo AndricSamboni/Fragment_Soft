@@ -85,3 +85,8 @@ Also, in the first 200% test the fact window title did not resize because it was
 ## Additional AI-generated file
 
 `FactTester.cs` (shared with the HUD log): extended with `ShowSampleCaption` to test the captions. Temporary; it will be removed before final delivery.
+Final state
+
+The text-size option was removed from the final version of the game because larger text made the screen crowded and hard to read. In the final version, the pause menu opens an Options/Settings screen with volume controls for music and ambient sounds.
+
+Later caption tests used CaptionTester, a temporary AI-generated helper that was only used locally and was never committed.
