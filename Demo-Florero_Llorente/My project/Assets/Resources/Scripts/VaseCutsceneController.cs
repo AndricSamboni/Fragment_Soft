@@ -14,7 +14,7 @@ using UnityEngine.UI;
 /// Inspector checkboxes for quick testing.
 /// </summary>
 [DefaultExecutionOrder(-100)]
-public class FloreroCutsceneController : MonoBehaviour
+public class VaseCutsceneController : MonoBehaviour
 {
     /// <summary>
     /// Represents a single narrative shot/slide within a cutscene sequence.

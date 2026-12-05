@@ -3,17 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-// Complementa HUDController del ZIP. Desactivar el MissionManager original.
+// Extends HUDController. Disable the original MissionManager when using this component.
 public class StoryQuestManager : MonoBehaviour
 {
     public static StoryQuestManager Instance { get; private set; }
 
     [Serializable] public class Step
     {
-        public string targetId;                  // ID del NPC o del objeto
-        public string objective;                 // Texto visible
-        public string requiredItem;              // Si existe, se exige en inventario
-        public string giveItem;                  // Se agrega tras interactuar
+        public string targetId;                  // ID of the NPC or object
+        public string objective;                 // Visible objective text
+        public string requiredItem;              // If supplied, the item must be in the inventory.
+        public string giveItem;                  // Granted after the interaction
         public bool consumeRequiredItem = true;
     }
 
@@ -22,27 +22,27 @@ public class StoryQuestManager : MonoBehaviour
         public string id;
         public string title;
         public bool mainQuest = true;
-        public string unlockAfterQuestId;       // Vacío: disponible desde el inicio
+        public string unlockAfterQuestId;       // Leave empty to make the quest available from the start.
         public List<Step> steps = new List<Step>();
         [TextArea(2, 5)] public string learning;
         public string factId;
-        [Tooltip("Si se desmarca, el dato queda en el diario (J) y no interrumpe la escena.")]
+        [Tooltip("When unchecked, the fact is saved in the journal (J) without interrupting the scene.")]
         public bool showFactAutomatically = false;
         public string factTitle;
         [TextArea(2, 6)] public string factBody;
     }
 
-    [Header("Referencias")]
+    [Header("References")]
     [SerializeField] private HUDController hud;
     [SerializeField] private HistoricalJournal journal;
-    [Header("Cinemática final")]
-    [SerializeField] private FloreroCutsceneController cutsceneController;
+    [Header("Ending Cutscene")]
+    [SerializeField] private VaseCutsceneController cutsceneController;
     [SerializeField] private string finalMainQuestId = "M05";
     private bool endingPending;
 
-    [Header("Misiones")]
+    [Header("Quests")]
     [SerializeField] private List<Quest> quests = new List<Quest>();
-    [Header("Inicio")]
+    [Header("Startup")]
     [SerializeField] private bool createExamplesIfEmpty = true;
     [SerializeField] private string firstMainQuestId = "M01";
 
@@ -66,8 +66,8 @@ public class StoryQuestManager : MonoBehaviour
         StartQuest(firstMainQuestId);
     }
 
-    // Solo permite hablar con NPC que tenga un objetivo realmente vigente.
-    // Permite detectar el primer paso de una secundaria desbloqueada aún sin iniciar.
+    // Allow dialogue only with NPCs that have a current objective.
+    // Include the first step of an unlocked side quest that has yet to start.
     // Dialogue selection checks active steps first, then the opening step of an eligible side
     // quest.
     public bool TryGetRelevantStep(string targetId, out string questId, out int stepIndex)
@@ -75,7 +75,7 @@ public class StoryQuestManager : MonoBehaviour
         questId = null;
         stepIndex = -1;
         if (string.IsNullOrWhiteSpace(targetId)) return false;
-        // La misma prioridad que Interact: principal antes que secundarias.
+        // Use the same priority as Interact, with main quests first.
         foreach (Quest q in quests.OrderByDescending(q => q.mainQuest))
         {
             if (!active.Contains(q.id)) continue;
@@ -102,7 +102,7 @@ public class StoryQuestManager : MonoBehaviour
         return TryGetRelevantStep(targetId, out _, out _);
     }
 
-    /// <summary>Objetivo pendiente de la misión PRINCIPAL, para la flecha de navegación.</summary>
+    /// <summary>Gets the pending main quest objective for the navigation arrow.</summary>
     // The guidance arrow uses the current main step's target ID to find the corresponding object
     // in the scene.
     public bool TryGetCurrentMainTarget(out string targetId, out string objective)
@@ -147,14 +147,14 @@ public class StoryQuestManager : MonoBehaviour
     // A target interaction can start a side quest and advance its opening step on the same call.
     public bool Interact(string targetId)
     {
-        // Permite iniciar misiones secundarias opcionales al hablar con su primer NPC.
+        // Talking to the first NPC can start an optional side quest.
         foreach (Quest q in quests)
         {
             if (q.mainQuest || active.Contains(q.id) || completed.Contains(q.id) || q.steps.Count == 0) continue;
             if (q.steps[0].targetId == targetId) StartQuest(q.id);
         }
 
-        // Priorizar historia principal, luego secundarias.
+        // Process the main story before side quests.
         foreach (Quest q in quests.OrderByDescending(q => q.mainQuest))
         {
             if (!active.Contains(q.id)) continue;
@@ -164,7 +164,7 @@ public class StoryQuestManager : MonoBehaviour
             if (s.targetId != targetId) continue;
             if (!string.IsNullOrEmpty(s.requiredItem) && !items.Contains(s.requiredItem))
             {
-                Debug.Log("Falta el objeto: " + s.requiredItem);
+                Debug.Log("Missing item: " + GetItemLabel(s.requiredItem));
                 return false;
             }
             if (!string.IsNullOrEmpty(s.requiredItem) && s.consumeRequiredItem)
@@ -210,16 +210,16 @@ public class StoryQuestManager : MonoBehaviour
         if (journal != null)
         {
             if (!string.IsNullOrWhiteSpace(q.learning))
-                journal.Unlock(q.id + "_aprendizaje", "Aprendizaje: " + q.title, q.learning, false);
+                journal.Unlock(q.id + "_aprendizaje", "Lesson: " + q.title, q.learning, false);
             if (!string.IsNullOrWhiteSpace(q.factBody))
                 journal.Unlock(string.IsNullOrEmpty(q.factId) ? q.id : q.factId,
-                    string.IsNullOrEmpty(q.factTitle) ? "¿Sabías que...?" : q.factTitle,
+                    string.IsNullOrEmpty(q.factTitle) ? "Did you know...?" : q.factTitle,
                     q.factBody, q.showFactAutomatically);
         }
         else if (hud != null && q.showFactAutomatically && !string.IsNullOrWhiteSpace(q.factBody))
             hud.ShowFact(q.factTitle, q.factBody);
 
-        // Desbloquea solo la siguiente principal dependiente de esta.
+        // Unlock the next main quest that depends on this one.
         Quest next = quests.Find(x => x.mainQuest && x.unlockAfterQuestId == q.id && !completed.Contains(x.id));
         if (next != null) StartQuest(next.id);
          if (q.mainQuest && q.id == finalMainQuestId)
@@ -254,11 +254,27 @@ private void LateUpdate()
                 if (!active.Contains(q.id)) continue;
                 int p = progress[q.id];
                 if (p < q.steps.Count)
-                    lines.Add((q.mainQuest ? "[Principal] " : "[Secundaria] ") + q.title + "\n• " + q.steps[p].objective);
+                    lines.Add((q.mainQuest ? "[Main] " : "[Side] ") + q.title + "\n• " + q.steps[p].objective);
             }
-            hud.SetMission(lines.Count > 0 ? string.Join("\n\n", lines) : "Recorrido completado");
+            hud.SetMission(lines.Count > 0 ? string.Join("\n\n", lines) : "Journey complete");
         }
         OnProgressChanged?.Invoke();
+    }
+
+    // Item names double as inventory keys in existing scenes. Translate only their labels.
+    public static string GetItemLabel(string item)
+    {
+        switch (item)
+        {
+            case "Carta del comerciante": return "Merchant's letter";
+            case "Paquete de documentos": return "Document package";
+            case "Carta para la plaza": return "Letter for the square";
+            case "Nota del Cabildo": return "Council note";
+            case "Paquete final": return "Final package";
+            case "Paquete perdido": return "Lost package";
+            case "Carta antigua": return "Old letter";
+            default: return item;
+        }
     }
 
     private static Step S(string target, string text, string required = "", string give = "")
@@ -268,51 +284,51 @@ private void LateUpdate()
     {
         quests = new List<Quest>
         {
-            new Quest { id="M01", title="Un pueblo inconforme", steps=new List<Step>{
-                S("comerciante_inicio", "Habla con el comerciante y recoge la carta", "", "Carta del comerciante"),
-                S("comerciante_mercado", "Entrega la carta al comerciante del mercado", "Carta del comerciante"),
-                S("ciudadano_mercado", "Escucha al ciudadano sobre los criollos") },
-                learning="Los criollos buscaban mayor participación política en el gobierno colonial." },
-            new Quest { id="M02", title="El famoso florero", unlockAfterQuestId="M01", steps=new List<Step>{
-                S("comerciante_inicio", "Recibe el paquete destinado a la tienda", "", "Paquete de documentos"),
-                S("comerciante_tienda", "Entrega los documentos cerca de la tienda de Llorente", "Paquete de documentos"),
-                S("testigo_florero", "Pregunta para qué se solicitó el florero") },
-                learning="El recibimiento de Villavicencio sirvió de pretexto para el incidente político.",
-                factId="villavicencio", factTitle="¿Sabías que...? Antonio Villavicencio",
-                factBody="El recibimiento de Antonio Villavicencio fue utilizado como motivo para solicitar un adorno a José González Llorente." },
-            new Quest { id="M03", title="El conflicto estalla", unlockAfterQuestId="M02", steps=new List<Step>{
-                S("comerciante_inicio", "Recoge la carta para la plaza", "", "Carta para la plaza"),
-                S("testigo_discusion", "Presencia la discusión y habla con un testigo"),
-                S("habitante_plaza", "Sigue a los habitantes y pregunta qué ocurre en la plaza", "Carta para la plaza") },
-                learning="El altercado fue un detonante de la protesta popular del 20 de julio de 1810." },
-            new Quest { id="M04", title="El pueblo exige respuestas", unlockAfterQuestId="M03", steps=new List<Step>{
-                S("ciudadano_cabildo", "Recibe la nota destinada al Cabildo", "", "Nota del Cabildo"),
-                S("funcionario_cabildo", "Entrega la nota al funcionario", "Nota del Cabildo"),
-                S("habitante_plaza", "Escucha las exigencias de los habitantes") },
-                learning="La movilización impulsó la conformación de una Junta de Gobierno." },
-            new Quest { id="M05", title="Un cambio para la historia", unlockAfterQuestId="M04", steps=new List<Step>{
-                S("comerciante_inicio", "Recoge el último paquete", "", "Paquete final"),
-                S("funcionario_cabildo", "Entrega el paquete en el Cabildo", "Paquete final"),
-                S("acta_1810", "Examina el acta del 20 de julio") },
-                learning="La Junta fue un paso decisivo, pero la independencia no se consiguió definitivamente aquel día.",
-                factId="boyaca", factTitle="¿Sabías que...? La independencia",
-                factBody="El proceso de independencia continuó durante años. La Batalla de Boyacá del 7 de agosto de 1819 fue decisiva para la Nueva Granada." },
-            new Quest { id="S01", title="Noticias que vienen de lejos", mainQuest=false,
-                steps=new List<Step>{S("cura_callejon", "Habla con el cura sobre la situación de España"),
-                S("documento_1808", "Encuentra el documento antiguo en el callejón")},
-                learning="La crisis de la monarquía española de 1808 repercutió en los territorios americanos.",
-                factId="espana_1808", factTitle="¿Sabías que...? Crisis de 1808",
-                factBody="En 1808, la intervención napoleónica provocó una crisis de autoridad en la monarquía española." },
-            new Quest { id="S02", title="Voces de la ciudad", mainQuest=false,
-                steps=new List<Step>{S("mujer_mercado", "Ayuda a la vendedora a encontrar su paquete"),
-                S("paquete_perdido", "Encuentra el paquete perdido", "", "Paquete perdido"),
-                S("mujer_mercado", "Devuelve el paquete a su dueña", "Paquete perdido")},
-                learning="Los distintos grupos de la sociedad colonial vivían los problemas políticos de formas diferentes." },
-            new Quest { id="S03", title="El secreto del callejón", mainQuest=false,
-                steps=new List<Step>{S("anciano_callejon", "Habla con el anciano"),
-                S("baul_documentos", "Revisa el baúl", "", "Carta antigua"),
-                S("anciano_callejon", "Entrega la carta al anciano", "Carta antigua")},
-                learning="Los documentos y testimonios ayudan a reconstruir los acontecimientos del pasado." }
+            new Quest { id="M01", title="A People in Discontent", steps=new List<Step>{
+                S("comerciante_inicio", "Talk to the merchant and collect the letter", "", "Carta del comerciante"),
+                S("comerciante_mercado", "Deliver the letter to the merchant at the market", "Carta del comerciante"),
+                S("ciudadano_mercado", "Listen to what the citizen has to say about the Creoles") },
+                learning="The Creoles sought greater political representation in the colonial government." },
+            new Quest { id="M02", title="The Famous Vase", unlockAfterQuestId="M01", steps=new List<Step>{
+                S("comerciante_inicio", "Collect the package for the shop", "", "Paquete de documentos"),
+                S("comerciante_tienda", "Deliver the documents near Llorente's shop", "Paquete de documentos"),
+                S("testigo_florero", "Ask why the vase was requested") },
+                learning="Villavicencio's reception provided a pretext for the political incident.",
+                factId="villavicencio", factTitle="Did you know...? Antonio Villavicencio",
+                factBody="Antonio Villavicencio's reception gave the organizers a reason to ask José González Llorente for a decoration." },
+            new Quest { id="M03", title="Conflict Breaks Out", unlockAfterQuestId="M02", steps=new List<Step>{
+                S("comerciante_inicio", "Collect the letter for the square", "", "Carta para la plaza"),
+                S("testigo_discusion", "Witness the argument and speak to a bystander"),
+                S("habitante_plaza", "Follow the residents and ask what is happening in the square", "Carta para la plaza") },
+                learning="The argument helped spark the popular protest of July 20, 1810." },
+            new Quest { id="M04", title="The People Demand Answers", unlockAfterQuestId="M03", steps=new List<Step>{
+                S("ciudadano_cabildo", "Collect the note for the town council", "", "Nota del Cabildo"),
+                S("funcionario_cabildo", "Deliver the note to the official", "Nota del Cabildo"),
+                S("habitante_plaza", "Listen to the residents' demands") },
+                learning="The mobilization helped bring about a governing council." },
+            new Quest { id="M05", title="A Change That Made History", unlockAfterQuestId="M04", steps=new List<Step>{
+                S("comerciante_inicio", "Collect the final package", "", "Paquete final"),
+                S("funcionario_cabildo", "Deliver the package to the town council", "Paquete final"),
+                S("acta_1810", "Examine the record of July 20") },
+                learning="The governing council was a decisive step, although full independence was still to come.",
+                factId="boyaca", factTitle="Did you know...? Independence",
+                factBody="The struggle for independence continued for years. The Battle of Boyacá on August 7, 1819, was decisive for New Granada." },
+            new Quest { id="S01", title="News from Afar", mainQuest=false,
+                steps=new List<Step>{S("cura_callejon", "Talk to the priest about the situation in Spain"),
+                S("documento_1808", "Find the old document in the alley")},
+                learning="The crisis of the Spanish monarchy in 1808 affected its territories in the Americas.",
+                factId="espana_1808", factTitle="Did you know...? The Crisis of 1808",
+                factBody="In 1808, Napoleon's intervention triggered a crisis of authority in the Spanish monarchy." },
+            new Quest { id="S02", title="Voices of the City", mainQuest=false,
+                steps=new List<Step>{S("mujer_mercado", "Help the vendor find her package"),
+                S("paquete_perdido", "Find the lost package", "", "Paquete perdido"),
+                S("mujer_mercado", "Return the package to its owner", "Paquete perdido")},
+                learning="Different groups in colonial society experienced political problems in different ways." },
+            new Quest { id="S03", title="The Secret of the Alley", mainQuest=false,
+                steps=new List<Step>{S("anciano_callejon", "Talk to the old man"),
+                S("baul_documentos", "Search the chest", "", "Carta antigua"),
+                S("anciano_callejon", "Deliver the letter to the old man", "Carta antigua")},
+                learning="Documents and eyewitness accounts help us piece together events from the past." }
         };
     }
 }

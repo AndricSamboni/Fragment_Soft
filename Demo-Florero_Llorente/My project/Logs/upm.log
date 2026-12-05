@@ -1,136 +1,46 @@
-[2026-12-01T17:47:05.388Z][INFO] Command-line: 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.7f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 9164 --ipc-path Unity-Upm-9164 -l 2 --log-file 'D:\\Unity\\UNAD\\Periodo 6\\Programación para videojuegos\\Fase 3\\Copia repositorio v1.2\\Fragment_Soft\\Demo-Florero_Llorente\\My project/Logs/upm.log'
-[2026-12-01T17:47:05.432Z][INFO] IPC server started (IPC path=Unity-Upm-9164).
-[2026-12-01T17:47:05.432Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-9164.
-[2026-12-01T17:47:16.885Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:21:22.051Z][INFO] Command-line: 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.7f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 18452 --ipc-path Unity-Upm-18452 -l 2 --log-file 'D:\\Copia repositorio v1.2\\Fragment_Soft\\Demo-Florero_Llorente\\My project/Logs/upm.log'
+[2026-12-05T16:21:22.081Z][INFO] IPC server started (IPC path=Unity-Upm-18452).
+[2026-12-05T16:21:22.081Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-18452.
+[2026-12-05T16:21:27.089Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:47:17.838Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:21:27.509Z][INFO] project:list-packages --> 200 (421 ms)
+[2026-12-05T16:21:27.661Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:47:17.839Z][INFO] config:project:get-registries <-- Request received
+[2026-12-05T16:21:27.675Z][INFO] config:project:get-registries <-- Request received
 params: {}
-[2026-12-01T17:47:19.372Z][INFO] config:project:get-registries --> 200 (1534 ms)
-[2026-12-01T17:47:22.214Z][INFO] project:list-packages --> 200 (5329 ms)
-[2026-12-01T17:47:22.274Z][INFO] project:list-packages --> 200 (4436 ms)
-[2026-12-01T17:50:02.229Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:21:27.682Z][INFO] config:project:get-registries --> 200 (7 ms)
+[2026-12-05T16:21:27.983Z][INFO] project:list-packages --> 200 (322 ms)
+[2026-12-05T16:21:50.476Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:02.474Z][INFO] project:list-packages --> 200 (245 ms)
-[2026-12-01T17:50:03.152Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:21:50.519Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:03.331Z][INFO] project:list-packages --> 200 (179 ms)
-[2026-12-01T17:50:04.448Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:21:50.715Z][INFO] project:list-packages --> 200 (239 ms)
+[2026-12-05T16:21:50.780Z][INFO] project:list-packages --> 200 (261 ms)
+[2026-12-05T16:21:50.952Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:04.599Z][INFO] project:list-packages --> 200 (151 ms)
-[2026-12-01T17:50:05.551Z][INFO] config:project:get-registries <-- Request received
+[2026-12-05T16:21:51.121Z][INFO] project:list-packages --> 200 (169 ms)
+[2026-12-05T16:21:51.605Z][INFO] config:project:get-registries <-- Request received
 params: {}
-[2026-12-01T17:50:05.555Z][INFO] config:project:get-registries --> 200 (5 ms)
-[2026-12-01T17:50:19.277Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:21:51.609Z][INFO] config:project:get-registries --> 200 (4 ms)
+[2026-12-05T16:21:58.791Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:19.459Z][INFO] project:list-packages --> 200 (182 ms)
-[2026-12-01T17:50:33.460Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:21:58.964Z][INFO] project:list-packages --> 200 (173 ms)
+[2026-12-05T16:22:14.328Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:33.501Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:22:14.355Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:33.706Z][INFO] project:list-packages --> 200 (246 ms)
-[2026-12-01T17:50:33.766Z][INFO] project:list-packages --> 200 (265 ms)
-[2026-12-01T17:50:33.792Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:22:14.574Z][INFO] project:list-packages --> 200 (246 ms)
+[2026-12-05T16:22:14.609Z][INFO] project:list-packages --> 200 (254 ms)
+[2026-12-05T16:22:14.655Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:33.942Z][INFO] project:list-packages --> 200 (150 ms)
-[2026-12-01T17:50:34.054Z][INFO] config:project:get-registries <-- Request received
+[2026-12-05T16:22:14.798Z][INFO] project:list-packages --> 200 (144 ms)
+[2026-12-05T16:22:14.905Z][INFO] config:project:get-registries <-- Request received
 params: {}
-[2026-12-01T17:50:34.058Z][INFO] config:project:get-registries --> 200 (4 ms)
-[2026-12-01T17:50:45.267Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:22:14.909Z][INFO] config:project:get-registries --> 200 (4 ms)
+[2026-12-05T16:22:19.476Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:45.288Z][INFO] project:list-packages <-- Request received
+[2026-12-05T16:22:19.504Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-01T17:50:45.441Z][INFO] project:list-packages --> 200 (153 ms)
-[2026-12-01T17:50:45.648Z][INFO] Downloading package [com.unity.package-manager.metadata-6000.6@0.0.108] from registry 'https://packages.unity.com'
-[2026-12-01T17:50:46.523Z][INFO] Finished downloading package [com.unity.package-manager.metadata-6000.6@0.0.108] from registry 'https://packages.unity.com' (size: 11.5 kB, time: 875ms)
-[2026-12-01T17:50:48.981Z][INFO] project:list-packages --> 200 (3714 ms)
-[2026-12-01T17:59:16.561Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T17:59:16.735Z][INFO] project:list-packages --> 200 (174 ms)
-[2026-12-01T17:59:16.841Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T17:59:17.021Z][INFO] project:list-packages --> 200 (180 ms)
-[2026-12-01T17:59:17.104Z][INFO] config:project:get-registries <-- Request received
-params: {}
-[2026-12-01T17:59:17.108Z][INFO] config:project:get-registries --> 200 (4 ms)
-[2026-12-01T18:37:05.087Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T18:37:05.257Z][INFO] project:list-packages --> 200 (170 ms)
-[2026-12-01T18:37:05.379Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T18:37:05.536Z][INFO] project:list-packages --> 200 (157 ms)
-[2026-12-01T18:37:05.684Z][INFO] config:project:get-registries <-- Request received
-params: {}
-[2026-12-01T18:37:05.688Z][INFO] config:project:get-registries --> 200 (4 ms)
-[2026-12-01T18:56:17.618Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T18:56:17.847Z][INFO] project:list-packages --> 200 (229 ms)
-[2026-12-01T18:56:17.924Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T18:56:18.093Z][INFO] project:list-packages --> 200 (169 ms)
-[2026-12-01T18:56:18.191Z][INFO] config:project:get-registries <-- Request received
-params: {}
-[2026-12-01T18:56:18.194Z][INFO] config:project:get-registries --> 200 (4 ms)
-[2026-12-01T19:46:12.936Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T19:46:13.207Z][INFO] Downloading package [com.unity.package-manager.metadata-6000.6@0.0.109] from registry 'https://packages.unity.com'
-[2026-12-01T19:46:13.395Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T19:46:14.079Z][INFO] Finished downloading package [com.unity.package-manager.metadata-6000.6@0.0.109] from registry 'https://packages.unity.com' (size: 11.5 kB, time: 871ms)
-[2026-12-01T19:46:16.273Z][INFO] project:list-packages --> 200 (2879 ms)
-[2026-12-01T19:46:16.274Z][INFO] project:list-packages --> 200 (3338 ms)
-[2026-12-01T21:28:22.795Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T21:28:23.017Z][INFO] project:list-packages --> 200 (223 ms)
-[2026-12-01T21:28:23.110Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T21:28:23.305Z][INFO] project:list-packages --> 200 (195 ms)
-[2026-12-01T21:28:23.443Z][INFO] config:project:get-registries <-- Request received
-params: {}
-[2026-12-01T21:28:23.447Z][INFO] config:project:get-registries --> 200 (4 ms)
-[2026-12-01T21:45:28.016Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T21:45:28.419Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T21:45:30.616Z][INFO] project:list-packages --> 200 (2600 ms)
-[2026-12-01T21:45:30.618Z][INFO] project:list-packages --> 200 (2199 ms)
-[2026-12-01T22:09:46.109Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T22:09:46.254Z][INFO] project:list-packages --> 200 (145 ms)
-[2026-12-01T22:09:46.399Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T22:09:46.559Z][INFO] project:list-packages --> 200 (160 ms)
-[2026-12-01T22:09:46.694Z][INFO] config:project:get-registries <-- Request received
-params: {}
-[2026-12-01T22:09:46.697Z][INFO] config:project:get-registries --> 200 (3 ms)
-[2026-12-01T23:45:00.482Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T23:45:01.086Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T23:45:03.676Z][INFO] project:list-packages --> 200 (3196 ms)
-[2026-12-01T23:45:03.677Z][INFO] project:list-packages --> 200 (2591 ms)
-[2026-12-01T23:56:00.590Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T23:56:00.753Z][INFO] project:list-packages --> 200 (163 ms)
-[2026-12-01T23:56:00.975Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-01T23:56:01.131Z][INFO] project:list-packages --> 200 (156 ms)
-[2026-12-01T23:56:01.294Z][INFO] config:project:get-registries <-- Request received
-params: {}
-[2026-12-01T23:56:01.297Z][INFO] config:project:get-registries --> 200 (3 ms)
-[2026-12-02T01:40:00.649Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-02T01:40:00.832Z][INFO] project:list-packages --> 200 (185 ms)
-[2026-12-02T01:40:00.951Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-02T01:40:01.129Z][INFO] project:list-packages --> 200 (178 ms)
-[2026-12-02T01:40:01.231Z][INFO] config:project:get-registries <-- Request received
-params: {}
-[2026-12-02T01:40:01.234Z][INFO] config:project:get-registries --> 200 (3 ms)
-[2026-12-02T01:44:48.605Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-02T01:44:49.000Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-12-02T01:44:51.075Z][INFO] project:list-packages --> 200 (2470 ms)
-[2026-12-02T01:44:51.079Z][INFO] project:list-packages --> 200 (2079 ms)
+[2026-12-05T16:22:19.662Z][INFO] project:list-packages --> 200 (158 ms)
+[2026-12-05T16:22:42.701Z][ERROR] Error: Cannot connect to 'packages.unity.com' (error code: ETIMEDOUT). Check your internet connection and verify that your environment firewall policies allow connection to this host name. If your system is behind a proxy, verify your proxy environment variables (HTTP_PROXY and HTTPS_PROXY) are properly set.
+[2026-12-05T16:22:43.049Z][INFO] project:list-packages --> 200 (23573 ms)

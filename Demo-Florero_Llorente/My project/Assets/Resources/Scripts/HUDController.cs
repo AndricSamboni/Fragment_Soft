@@ -73,7 +73,7 @@ public class HUDController : MonoBehaviour
             return;
         }
 
-        inventoryText.text = items.Count == 0 ? emptyInventoryLabel : string.Join("\n", items);
+        inventoryText.text = items.Count == 0 ? emptyInventoryLabel : string.Join("\n", items.ConvertAll(StoryQuestManager.GetItemLabel));
     }
 
     // Opens the "Did you know...?" window and keeps it open until the player closes it

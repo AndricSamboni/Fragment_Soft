@@ -5,9 +5,9 @@ using UnityEngine;
 public class PlayerFootsteps : MonoBehaviour
 {
     [Header("Footstep Settings")]
-    [Tooltip("Audios de pasos por defecto.")]
+    [Tooltip("Default footstep clips.")]
     [SerializeField] private List<AudioClip> stepClips = new List<AudioClip>(); // List of audio clips for default footsteps
-    [Tooltip("Tiempo de espera entre cada paso.")]
+    [Tooltip("Time between footsteps.")]
     [SerializeField] private float stepInterval = 0.4f; // Time delay between each footstep sound
 
     private AudioSource audioSource;
@@ -41,7 +41,7 @@ public class PlayerFootsteps : MonoBehaviour
         }
         else
         {
-            // Reinicia el temporizador para que el primer paso suene inmediatamente al arrancar
+            // Reset the timer so the first footstep plays as soon as movement starts.
             stepTimer = stepInterval; // Reset timer so the first footstep plays immediately when movement starts
         }
     }
@@ -55,7 +55,7 @@ public class PlayerFootsteps : MonoBehaviour
         {
             AudioClip clip = stepClips[Random.Range(0, stepClips.Count)];
             
-            audioSource.pitch = Random.Range(0.9f, 1.1f); // Pequeña variación de tono para que sea natural
+            audioSource.pitch = Random.Range(0.9f, 1.1f); // Vary the pitch slightly for a more natural sound.
             audioSource.PlayOneShot(clip);
         }
     }

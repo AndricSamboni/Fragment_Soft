@@ -21,10 +21,10 @@ public class NPCAnimatedMovement2D : MonoBehaviour
 {
     
     
-[Header("Audio / Pasos")]
+[Header("Audio / Footsteps")]
 [SerializeField] private AudioSource audioSource;
 [SerializeField] private AudioClip[] footstepClips;
-[SerializeField, Min(0.1f)] private float stepInterval = 0.4f; // Tiempo entre cada paso
+[SerializeField, Min(0.1f)] private float stepInterval = 0.4f; // Time between footsteps
 private float stepTimer;
 
 
@@ -227,7 +227,7 @@ private float stepTimer;
         if (!IsMoving)
         {
             Velocity = Vector2.zero;
-            stepTimer = 0f; // Reiniciar pasos al pausar
+            stepTimer = 0f; // Reset the footstep timer while paused.
             return;
         }
 
@@ -236,15 +236,15 @@ private float stepTimer;
 
         float threshold = Mathf.Max(arrivalThreshold, moveSpeed * Time.fixedDeltaTime);
 
-        // Si ya llegó al destino
+        // Check whether the NPC has reached its destination.
         if (toTarget.sqrMagnitude <= threshold * threshold)
         {
             OnArrived();
             return;
         }
 
-        // Movimiento en L estricto (Primero completa el eje X, luego el eje Y)
-        // Esto evita por completo las diagonales y el parpadeo al regresar a casa.
+        // Follow an L-shaped path, completing horizontal movement before vertical movement.
+        // This prevents diagonal movement and flickering on the way home.
         Vector2 direction = Vector2.zero;
         if (Mathf.Abs(toTarget.x) > threshold)
         {
@@ -257,7 +257,7 @@ private float stepTimer;
 
         Velocity = direction * moveSpeed;
 
-        // Actualizar la dirección de la mirada de forma limpia
+        // Update the direction the NPC faces.
         if (direction.sqrMagnitude > 0.01f)
         {
             if (Mathf.Abs(direction.x) > 0.1f)
@@ -266,7 +266,7 @@ private float stepTimer;
                 facing = new Vector2(0f, Mathf.Sign(direction.y));
         }
 
-        // Control del sonido de los pasos mientras camina
+        // Play footsteps while walking.
         stepTimer += Time.fixedDeltaTime;
         if (stepTimer >= stepInterval)
         {
@@ -292,14 +292,14 @@ private float stepTimer;
 
     float threshold = Mathf.Max(arrivalThreshold, moveSpeed * Time.fixedDeltaTime);
 
-    // Si ya llegó al destino
+    // Check whether the NPC has reached its destination.
     if (toTarget.sqrMagnitude <= threshold * threshold)
     {
         OnArrived();
         return;
     }
 
-    // Movimiento en L estricto
+    // Follow an L-shaped path.
     Vector2 direction = Vector2.zero;
     if (Mathf.Abs(toTarget.x) > threshold)
     {
@@ -312,7 +312,7 @@ private float stepTimer;
 
     Velocity = direction * moveSpeed;
 
-    // Actualizar la dirección de la mirada
+    // Update the facing direction.
     if (direction.sqrMagnitude > 0.01f)
     {
         if (Mathf.Abs(direction.x) > 0.1f)
@@ -321,8 +321,8 @@ private float stepTimer;
             facing = new Vector2(0f, Mathf.Sign(direction.y));
     }
 
-    // Control del sonido de los pasos SOLO si se está moviendo físicamente en el mundo
-    if (rb.linearVelocity.sqrMagnitude > 0.05f) // Nota: Si estás en una versión vieja de Unity anterior a Unity 6, cambia linearVelocity por velocity
+    // Play footsteps only while the NPC is physically moving.
+    if (rb.linearVelocity.sqrMagnitude > 0.05f) // In Unity versions before Unity 6, use velocity in place of linearVelocity.
     {
         stepTimer += Time.fixedDeltaTime;
         if (stepTimer >= stepInterval)
@@ -356,18 +356,18 @@ private void FixedUpdate()
         moveSpeed * Time.fixedDeltaTime
     );
 
-    // Comprobar cada eje independientemente.
+    // Check each axis independently.
     bool reachedX = Mathf.Abs(toTarget.x) <= threshold;
     bool reachedY = Mathf.Abs(toTarget.y) <= threshold;
 
-    // El NPC llegó cuando ambos ejes están dentro del umbral.
+    // The NPC has arrived when both axes are within the threshold.
     if (reachedX && reachedY)
     {
         OnArrived();
         return;
     }
 
-    // Movimiento en L: primero X, después Y.
+    // Move horizontally first, then vertically.
     Vector2 direction = Vector2.zero;
 
     if (!reachedX)
@@ -381,7 +381,7 @@ private void FixedUpdate()
 
     Velocity = direction * moveSpeed;
 
-    // Actualizar la dirección de la mirada.
+    // Update the facing direction.
     if (direction.x != 0f)
     {
         facing = new Vector2(Mathf.Sign(direction.x), 0f);
@@ -391,7 +391,7 @@ private void FixedUpdate()
         facing = new Vector2(0f, Mathf.Sign(direction.y));
     }
 
-    // Reproducir pasos únicamente cuando exista movimiento físico.
+    // Play footsteps only during physical movement.
     if (rb.linearVelocity.sqrMagnitude > 0.05f)
     {
         stepTimer += Time.fixedDeltaTime;
@@ -451,14 +451,14 @@ private void FixedUpdate()
 // another attempt after a short idle.
 private void DecideNextAction()
 {
-    // Si ya cumplió su tiempo de actividad fuera de casa, regresa
+    // Return home once the activity interval ends.
     if (returnToOrigin && activeTimer >= returnInterval && state != State.HomePause)
     {
         StartReturningHome();
         return;
     }
 
-    // Si estaba haciendo pausa en casa, limpiamos el temporizador de actividad de inmediato
+    // Reset the activity timer immediately after resting at home.
     if (state == State.HomePause)
     {
         activeTimer = 0f;
@@ -466,14 +466,14 @@ private void DecideNextAction()
 
     if (mode == MovementMode.Wander)
     {
-        // Intentar obtener un punto válido para deambular
+        // Look for a valid wandering destination.
         if (TryGetWanderPoint(out Vector2 point))
         {
             StartMovingTo(point);
         }
         else
         {
-            // Si no encontró un punto libre saliendo de casa, descansa un momento más y vuelve a intentar
+            // If there is no free path away from home, wait briefly and try again.
             EnterIdle(1f); 
         }
     }
@@ -490,12 +490,12 @@ private void DecideNextAction()
 
     if (state == State.ReturningHome)
     {
-        // Llegó al punto de origen: nos aseguramos de frenar en seco
+        // Stop immediately upon reaching the starting point.
         activeTimer = 0f;
         state = State.HomePause;
         stateTimer = homePauseTime;
         
-        // Opcional: reposicionar ligeramente al centro exacto para evitar que se quede pegado al borde del collider
+        // Optionally snap to the center to avoid catching on the collider edge.
         rb.position = homePosition;
     }
     else
@@ -513,14 +513,14 @@ private void OnArrived()
 
     if (state == State.ReturningHome)
     {
-        // Reiniciar el ciclo de actividad.
+        // Restart the activity cycle.
         activeTimer = 0f;
 
-        // Entrar en pausa al llegar a casa.
+        // Pause upon reaching home.
         state = State.HomePause;
         stateTimer = homePauseTime;
 
-        // Reiniciar la detección de atascos.
+        // Reset stuck detection.
         ResetStuckDetection();
     }
     else
@@ -544,7 +544,7 @@ private bool TryGetWanderPoint(out Vector2 point)
 
     for (int i = 0; i < maxPointAttempts; i++)
     {
-        // Alternar equitativamente entre destinos horizontales y verticales
+        // Give horizontal and vertical destinations equal chances.
         bool horizontalMove = Random.value > 0.5f;
         float distance = Random.Range(minWanderDistance, wanderRadius);
         float sign = Random.value > 0.5f ? 1f : -1f;
@@ -568,7 +568,7 @@ private bool TryGetWanderPoint(out Vector2 point)
         return true;
     }
 
-    point = current; // Si falla, se mantiene seguro en su sitio en vez de crashear
+    point = current; // If the search fails, keep the current position.
     return false;
 }
 
@@ -620,14 +620,14 @@ private bool TryGetWanderPoint(out Vector2 point)
 
     float moved = Vector2.Distance(position, lastCheckPosition);
     
-    // Si se ha movido muy poco en este intervalo, acumulamos tiempo de atasco
+    // Accumulate stuck time when the NPC barely moves during the interval.
     if (moved < 0.05f)
     {
         stuckAccumulated += stuckCheckTimer;
     }
     else
     {
-        stuckAccumulated = 0f; // Se está moviendo bien, reiniciamos el contador
+        stuckAccumulated = 0f; // Reset the counter once movement resumes.
     }
 
     stuckCheckTimer = 0f;
@@ -635,7 +635,7 @@ private bool TryGetWanderPoint(out Vector2 point)
 
     if (stuckAccumulated >= stuckTimeout)
     {
-        // Si está atascado contra un muro, forzamos una pausa y un nuevo cálculo limpio
+        // If a wall blocks the NPC, pause before choosing a new destination.
         EnterIdleRandom();
     }
 }
@@ -650,25 +650,25 @@ private void CheckIfStuck(Vector2 position)
 
     float moved = Vector2.Distance(position, lastCheckPosition);
 
-    // Si el NPC está intentando moverse pero se ha movido menos de un píxel (chocando contra un Tilemap)
+    // Detect an NPC attempting to move while barely advancing against a Tilemap.
     if (moved < 0.02f)
     {
         stuckAccumulated += stuckCheckTimer;
     }
     else
     {
-        stuckAccumulated = 0f; // Se está moviendo con libertad
+        stuckAccumulated = 0f; // The NPC is moving freely.
     }
 
     stuckCheckTimer = 0f;
     lastCheckPosition = position;
 
-    // Si pasa más de 0.6 segundos patinando contra una pared, cancelamos el destino actual
+    // Cancel the destination after more than 0.6 seconds of sliding against a wall.
     if (stuckAccumulated >= 0.6f) 
     {
         stuckAccumulated = 0f;
         Velocity = Vector2.zero;
-        EnterIdleRandom(); // Forzar pausa y buscar nuevo rumbo libre de obstáculos
+        EnterIdleRandom(); // Pause and find a new unobstructed route.
     }
 }
 
@@ -762,11 +762,11 @@ private void UpdateAnimator()
 
     bool walking = IsMoving;
 
-    // Tomar la dirección actual de la mirada (facing)
+    // Get the current facing direction.
     float moveX = facing.x;
     float moveY = facing.y;
 
-    // Enviar los valores a los parámetros del Animator (Horizontal y Vertical)
+    // Send the horizontal and vertical components to the Animator.
     if (hasMoveX && !Mathf.Approximately(moveX, sentMoveX))
     {
         animator.SetFloat(hashMoveX, moveX);
@@ -779,7 +779,7 @@ private void UpdateAnimator()
         sentMoveY = moveY;
     }
 
-    // Activar o desactivar el booleano IsWalking para cambiar entre Idle y Run
+    // Toggle IsWalking to switch between Idle and Run.
     int walkingValue = walking ? 1 : 0;
     if (hasIsWalking && walkingValue != sentWalking)
     {
@@ -830,13 +830,13 @@ private void UpdateAnimator()
         }
     }
 
-//////Auxiliar////////
+////// Helper
 private void PlayFootstepSound()
 {
     if (audioSource == null || footstepClips == null || footstepClips.Length == 0)
         return;
 
-    // Elige un sonido aleatorio de la lista para que no suene robótico
+    // Pick a random clip to keep footsteps from sounding mechanical.
     AudioClip clip = footstepClips[Random.Range(0, footstepClips.Length)];
     audioSource.PlayOneShot(clip);
 }

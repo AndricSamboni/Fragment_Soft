@@ -16,8 +16,8 @@ public class FactTester : MonoBehaviour
             return;
         }
         hud.ShowFact(
-            "El Florero de Llorente",
-            "El 20 de julio de 1810 en Bogotá, una discusión por un florero prestado desató el inicio de la independencia.");
+            "Llorente's Vase",
+            "On July 20, 1810, in Bogotá, an argument over a borrowed vase set the independence movement in motion.");
     }
 
     public void ShowSampleCaption()
@@ -27,6 +27,6 @@ public class FactTester : MonoBehaviour
             Debug.LogWarning("FactTester: SettingsPanel is not assigned.");
             return;
         }
-        settings.ShowCaption("[Sonido: campana de iglesia]", 3f);
+        settings.ShowCaption("[Sound: church bell]", 3f);
     }
 }

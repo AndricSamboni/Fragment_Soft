@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Biblioteca de datos históricos. Reutiliza FactPanel del HUD original.
+// Stores historical facts and displays them in the original HUD fact panel.
 public class HistoricalJournal : MonoBehaviour
 {
     [System.Serializable] public class Fact
@@ -20,7 +20,7 @@ public class HistoricalJournal : MonoBehaviour
     private void Start() { if (hud == null) hud = FindObjectOfType<HUDController>(); }
     private void Update()
     {
-        if (TutorialControles2D.BloqueaInteracciones) return;
+        if (ControlsTutorial2D.BlocksInteractions) return;
         if (Input.GetKeyDown(openKey)) OpenJournal();
         if (!browsing || hud == null) return;
         if (!hud.IsFactOpen) { browsing = false; return; }
@@ -33,7 +33,7 @@ public class HistoricalJournal : MonoBehaviour
     {
         if (string.IsNullOrEmpty(id) || unlocked.Exists(f => f.id == id)) return;
         unlocked.Add(new Fact { id = id, title = title, body = body });
-        // Automático solo para los descubrimientos señalados; otros quedan en el diario.
+        // Only flagged discoveries open automatically. The others remain available in the journal.
         if (displayNow && hud != null && !hud.IsFactOpen)
             hud.ShowFact(title, body);
     }
@@ -45,7 +45,7 @@ public class HistoricalJournal : MonoBehaviour
         if (unlocked.Count == 0)
         {
             browsing = false;
-            hud.ShowFact("¿Sabías que...?", "Todavía no has desbloqueado descubrimientos históricos.");
+            hud.ShowFact("Did you know...?", "You haven't unlocked any historical discoveries yet.");
             return;
         }
         browsing = true;
@@ -60,7 +60,7 @@ public class HistoricalJournal : MonoBehaviour
     {
         if (hud == null || unlocked.Count == 0) return;
         Fact f = unlocked[position];
-        hud.ShowFact(f.title + " (" + (position + 1) + "/" + unlocked.Count + ")", f.body + "\n\n← Anterior   |   Siguiente →   |   Enter: cerrar");
+        hud.ShowFact(f.title + " (" + (position + 1) + "/" + unlocked.Count + ")", f.body + "\n\n← Previous   |   Next →   |   Enter: close");
     }
 }
 
